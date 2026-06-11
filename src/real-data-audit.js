@@ -6,6 +6,7 @@ const outputPath = path.join(root, "docs", "real-data-evidence.md");
 const formsPath = path.join(root, "data", "live-netlify-forms-snapshot.json");
 const realEventsPath = path.join(root, "data", "real-loop-events.jsonl");
 const realReconciliationPath = path.join(root, "data", "real-weekly-reconciliation.csv");
+const { site } = require("./site-data");
 
 function exists(filePath) {
   return fs.existsSync(filePath) && fs.readFileSync(filePath, "utf8").trim().length > 0;
@@ -40,8 +41,9 @@ const hasRealConversionData = realReconciliationRows > 0;
 const hasRealFeedback = formSubmissions > 0 || hasRealClickData || hasRealConversionData;
 
 const rows = [
-  ["Netlify Forms counts", formSubmissions > 0 ? "HAS DATA" : "ZERO", `${formSubmissions} current-form submissions`, "Counts only; no personal submission data stored."],
-  ["Real click/event export", hasRealClickData ? "HAS DATA" : "MISSING", `${realEvents} lines in data/real-loop-events.jsonl`, "Export Netlify function logs containing danceposturecheck.loop_event."],
+  ["Active production host", "VERCEL", site.origin, "Use Vercel logs for anonymous click and intent events while this host is active."],
+  ["Legacy Netlify Forms counts", formSubmissions > 0 ? "HAS DATA" : "ZERO", `${formSubmissions} current-form submissions`, "Legacy snapshot only while production is on Vercel; do not treat as active lead capture."],
+  ["Real click/event export", hasRealClickData ? "HAS DATA" : "MISSING", `${realEvents} lines in data/real-loop-events.jsonl`, "Export Vercel logs containing danceposturecheck.loop_event."],
   ["Real partner reconciliation", hasRealConversionData ? "HAS DATA" : "MISSING", `${realReconciliationRows} rows in data/real-weekly-reconciliation.csv`, "Export partner conversion or commission report after approved links are live."],
   ["Sample event files", "NOT EVIDENCE", "data/sample-loop-events.jsonl and data/sample-weekly-reconciliation.csv exist", "Useful for testing only; never count as commercial feedback."]
 ];
@@ -65,8 +67,8 @@ ${rows.map((row) => `| ${row.map(tableCell).join(" | ")} |`).join("\n")}
 ## Feedback Rule
 
 1. Do not use sample files to choose winners, claim traction, or mark the commercial loop complete.
-2. Use Netlify Forms counts as real lead evidence, but do not store personal submission data in this repository.
-3. Use exported \`danceposturecheck.loop_event\` logs as real click and behavior evidence only after they come from production logs.
+2. Treat Netlify Forms counts as legacy evidence only while production is on Vercel.
+3. Use exported \`danceposturecheck.loop_event\` logs as real click and behavior evidence only after they come from Vercel production logs.
 4. Use partner conversion reports as revenue evidence only after approved affiliate links are live.
 
 ## Next Data Step
@@ -75,6 +77,8 @@ Run a no-cost distribution task, wait for production traffic, then export:
 
 \`\`\`sh
 # expected future real files, not currently present
+# npm_config_cache=/private/tmp/dpc-npm-cache npx -y vercel@latest logs https://dance-posture-check.vercel.app --since 24h --json > data/exports/vercel-logs.jsonl
+# filter real user lines into:
 data/real-loop-events.jsonl
 data/real-weekly-reconciliation.csv
 npm run report -- data/real-loop-events.jsonl data/real-weekly-reconciliation.csv
