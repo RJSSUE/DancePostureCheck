@@ -1,0 +1,7 @@
+env_name,offer_id,partner,status,approved_url,notes
+DPC_OFFER_BEGINNER_FOUNDATIONS_URL,beginner-foundations,Udemy,approved,https://affiliate.test/udemy/dance?subid=beginner-foundations,Sample only for local smoke tests
+DPC_OFFER_BALLET_ALIGNMENT_URL,ballet-alignment,STEEZY,approved,https://affiliate.test/steezy/ballet?subid=ballet-alignment,Sample only for local smoke tests
+DPC_OFFER_JAZZ_COORDINATION_URL,jazz-coordination,STEEZY,approved,https://affiliate.test/steezy/jazz?subid=jazz-coordination,Sample only for local smoke tests
+DPC_OFFER_LATIN_BALANCE_URL,latin-balance,STEEZY,approved,https://affiliate.test/steezy/salsa?subid=latin-balance,Sample only for local smoke tests
+DPC_OFFER_MOBILITY_POSTURE_URL,mobility-posture,Skillshare,approved,https://affiliate.test/skillshare/movement?subid=mobility-posture,Sample only for local smoke tests
+DPC_OFFER_RHYTHM_CONFIDENCE_URL,rhythm-confidence,Skillshare,approved,https://affiliate.test/skillshare/dance?subid=rhythm-confidence,Sample only for local smoke tests

@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-06-10",
+  "site_id": "1619ee00-3b5e-4bc4-a464-6635fdb47e7b",
+  "site_name": "dance-posture-check",
+  "forms": [
+    {
+      "name": "newsletter",
+      "submission_count": 0,
+      "last_submission_at": null,
+      "current_form": true,
+      "fields": ["source", "offer", "platform", "intent", "env_name", "email"]
+    },
+    {
+      "name": "contact",
+      "submission_count": 0,
+      "last_submission_at": null,
+      "current_form": true,
+      "fields": ["name", "email", "topic", "message"]
+    },
+    {
+      "name": "product-waitlist",
+      "submission_count": 0,
+      "last_submission_at": null,
+      "current_form": true,
+      "fields": ["source", "product", "email", "blocker", "price-comfort"]
+    },
+    {
+      "name": "dance-posture-leads",
+      "submission_count": 0,
+      "last_submission_at": null,
+      "current_form": false
+    },
+    {
+      "name": "paid-plan-delivery",
+      "submission_count": 0,
+      "last_submission_at": null,
+      "current_form": false
+    }
+  ],
+  "notes": "Read from Netlify connector. Counts only; no personal submission data stored in this repository."
+}

@@ -1,0 +1,33 @@
+{
+  "name": "dance-posture-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SEO-first affiliate content site for adult dance learners.",
+  "scripts": {
+    "build": "node src/build.js",
+    "validate": "node src/validate.js",
+    "blockers": "node src/blockers.js",
+    "partner:packet": "node src/partner-packet.js",
+    "outreach:queue": "node src/outreach-queue.js",
+    "ceo:brief": "node src/ceo-brief.js",
+    "data:evidence": "node src/real-data-audit.js",
+    "audit:loop": "node src/audit-loop.js",
+    "status:live": "node src/live-status.js",
+    "distribution:board": "node src/distribution-board.js",
+    "organic:board": "node src/organic-search-board.js",
+    "search:feedback": "node src/search-feedback.js",
+    "leads:queue": "node src/lead-followup.js",
+    "segments:brief": "node src/intent-segments.js",
+    "links:intake": "node src/approved-links-env.js",
+    "readiness": "node src/readiness.js",
+    "check:links": "node src/check-links.js",
+    "smoke:revenue": "node src/smoke-revenue.js",
+    "deploy:verify": "node src/deploy-verify.js",
+    "experiment:next": "node src/experiment-next.js",
+    "report": "node src/report.js",
+    "dev": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

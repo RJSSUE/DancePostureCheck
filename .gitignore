@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+.netlify/
+.codex/
+data/generated-approved-links.env
+data/real-*.csv
+data/real-*.jsonl
+data/exports/
+npm-debug.log*

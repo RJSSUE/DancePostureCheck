@@ -1,0 +1,7 @@
+env_name,offer_id,partner,status,approved_url,notes
+DPC_OFFER_BEGINNER_FOUNDATIONS_URL,beginner-foundations,Udemy,waiting_approval,,Paste approved Impact deep link after Udemy approval
+DPC_OFFER_BALLET_ALIGNMENT_URL,ballet-alignment,STEEZY,waiting_outreach,,Paste approved STEEZY partner/referral link if a program exists
+DPC_OFFER_JAZZ_COORDINATION_URL,jazz-coordination,STEEZY,waiting_outreach,,Paste approved STEEZY partner/referral link if a program exists
+DPC_OFFER_LATIN_BALANCE_URL,latin-balance,STEEZY,waiting_outreach,,Paste approved STEEZY partner/referral link if a program exists
+DPC_OFFER_MOBILITY_POSTURE_URL,mobility-posture,Skillshare,waiting_approval,,Paste approved Impact deep link after Skillshare approval
+DPC_OFFER_RHYTHM_CONFIDENCE_URL,rhythm-confidence,Skillshare,waiting_approval,,Paste approved Impact deep link after Skillshare approval

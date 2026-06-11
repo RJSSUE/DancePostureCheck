@@ -1,0 +1,7 @@
+DPC_SITE_ORIGIN=https://danceposturecheck.test
+DPC_OFFER_BEGINNER_FOUNDATIONS_URL=https://affiliate.test/udemy/dance?subid=beginner-foundations
+DPC_OFFER_BALLET_ALIGNMENT_URL=https://affiliate.test/steezy/ballet?subid=ballet-alignment
+DPC_OFFER_JAZZ_COORDINATION_URL=https://affiliate.test/steezy/jazz?subid=jazz-coordination
+DPC_OFFER_LATIN_BALANCE_URL=https://affiliate.test/steezy/salsa?subid=latin-balance
+DPC_OFFER_MOBILITY_POSTURE_URL=https://affiliate.test/skillshare/movement?subid=mobility-posture
+DPC_OFFER_RHYTHM_CONFIDENCE_URL=https://affiliate.test/skillshare/dance?subid=rhythm-confidence

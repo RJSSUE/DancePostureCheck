@@ -1,0 +1,12 @@
+{"type":"danceposturecheck.loop_event","record":{"event":"page_view","path":"/articles/online-dance-course-comparison-for-adults/","at":"2026-06-09T14:00:00.000Z","payload":{"title":"Online Dance Course Comparison for Adults | DancePostureCheck"}}}
+{"type":"danceposturecheck.loop_event","record":{"event":"affiliate_click","path":"/articles/online-dance-course-comparison-for-adults/","at":"2026-06-09T14:01:00.000Z","payload":{"offer":"beginner-foundations","source":"online-dance-course-comparison-for-adults","placement":"comparison-table"}}}
+{"type":"danceposturecheck.loop_event","record":{"event":"affiliate_outbound","path":"/go/beginner-foundations/","at":"2026-06-09T14:01:01.000Z","payload":{"offer":"beginner-foundations","source":"online-dance-course-comparison-for-adults","placement":"comparison-table"}}}
+{"event":"newsletter_signup","path":"/","at":"2026-06-09T14:02:00.000Z","payload":{"source":"home","hasEmail":true}}
+{"event":"contact_submit","path":"/contact/","at":"2026-06-09T14:02:30.000Z","payload":{"source":"contact-page","topic":"affiliate-partnership"}}
+{"event":"assessment_result","path":"/assessment/","at":"2026-06-09T14:03:00.000Z","payload":{"focus":"rhythm","offer":"rhythm-confidence"}}
+{"event":"practice_plan_click","path":"/assessment/","at":"2026-06-09T14:03:02.000Z","payload":{"source":"assessment","placement":"result"}}
+{"event":"product_interest_click","path":"/assessment/","at":"2026-06-09T14:03:05.000Z","payload":{"source":"assessment","placement":"result"}}
+{"event":"product_sample_download","path":"/posture-reset-kit/sample/","at":"2026-06-09T14:03:10.000Z","payload":{"source":"posture-reset-kit-sample","placement":"print-button"}}
+{"event":"product_waitlist_signup","path":"/posture-reset-kit/","at":"2026-06-09T14:03:30.000Z","payload":{"source":"assessment","placement":"result","focus":"rhythm","product":"dance-posture-reset-kit","blocker":"alignment","priceComfort":"9-19"}}
+{"event":"affiliate_click","path":"/assessment/","at":"2026-06-09T14:04:00.000Z","payload":{"offer":"rhythm-confidence","source":"assessment","placement":"result"}}
+{"event":"affiliate_outbound","path":"/go/rhythm-confidence/","at":"2026-06-09T14:04:01.000Z","payload":{"offer":"rhythm-confidence","source":"assessment","placement":"result"}}

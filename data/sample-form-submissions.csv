@@ -1,0 +1,5 @@
+id,created_at,form-name,email,source,offer,platform,intent,topic,blocker,price-comfort,message
+lead-newsletter-001,2026-06-09T14:02:00.000Z,newsletter,reader-one@example.test,home,,,,,,Subscribed from home page
+lead-newsletter-002,2026-06-09T14:06:00.000Z,newsletter,reader-two@example.test,paused-offer-rhythm-confidence,rhythm-confidence,Skillshare,Adults who can copy steps slowly but lose timing with music.,,,,Subscribed from paused offer route
+lead-product-001,2026-06-09T14:03:30.000Z,product-waitlist,reader-three@example.test,assessment,,,,,rhythm,9-19,Interested in the reset kit
+lead-contact-001,2026-06-09T14:02:30.000Z,contact,partner@example.test,contact-page,,,,affiliate-partnership,,,Interested in partnership terms
