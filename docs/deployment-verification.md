@@ -1,11 +1,11 @@
 # Deployment Verification
 
-Last checked: 2026-06-10
+Last checked: 2026-06-11
 
 Command:
 
 ```sh
-npm run deploy:verify -- https://dance-posture-check.netlify.app --write-report
+npm run deploy:verify -- https://dance-posture-check.vercel.app --write-report
 ```
 
 Status: PASS
@@ -24,5 +24,5 @@ Conclusion: production deployment evidence is positive. Continue to approved aff
 Next action:
 
 1. Keep this report with the deployed release notes.
-2. Re-run after any build, Netlify Function, form, or routing change.
+2. Re-run after any build, function, form, or routing change.
 3. Do not treat deployment verification as revenue proof without real partner conversion evidence.

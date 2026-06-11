@@ -1,6 +1,6 @@
 const site = {
   name: "DancePostureCheck",
-  origin: process.env.DPC_SITE_ORIGIN || "https://dance-posture-check.netlify.app",
+  origin: process.env.DPC_SITE_ORIGIN || "https://dance-posture-check.vercel.app",
   tagline: "Check your dance posture. Choose a smarter online class.",
   description:
     "A posture and learning-route guide for adult dance beginners who want clearer self-checks, fewer common mistakes, and better-fit online dance courses.",

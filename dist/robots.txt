@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dance-posture-check.netlify.app/sitemap.xml
+Sitemap: https://dance-posture-check.vercel.app/sitemap.xml

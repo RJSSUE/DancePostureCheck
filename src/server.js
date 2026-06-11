@@ -13,6 +13,27 @@ const contentTypes = {
   ".txt": "text/plain; charset=utf-8"
 };
 
+const allowedEvents = new Set([
+  "page_view",
+  "affiliate_click",
+  "affiliate_outbound",
+  "assessment_result",
+  "newsletter_signup",
+  "practice_plan_click",
+  "contact_submit",
+  "product_interest_click",
+  "product_sample_download",
+  "product_waitlist_signup"
+]);
+
+function json(res, body, status = 200) {
+  res.writeHead(status, {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  });
+  res.end(JSON.stringify(body));
+}
+
 function resolveFile(urlPath) {
   const cleanPath = decodeURIComponent(urlPath.split("?")[0]);
   const requested = path.join(dist, cleanPath);
@@ -30,9 +51,31 @@ const server = http.createServer((req, res) => {
       body += chunk;
     });
     req.on("end", () => {
-      console.log(`local loop event ${body}`);
-      res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
-      res.end(JSON.stringify({ ok: true, local: true }));
+      let event;
+      try {
+        event = JSON.parse(body || "{}");
+      } catch {
+        json(res, { ok: false, error: "Invalid JSON" }, 400);
+        return;
+      }
+
+      if (!event.event || !allowedEvents.has(event.event)) {
+        json(res, { ok: false, error: "Unsupported event" }, 422);
+        return;
+      }
+
+      const record = {
+        event: event.event,
+        path: String(event.path || ""),
+        at: event.at || new Date().toISOString(),
+        payload: event.payload || {},
+        host: req.headers.host || null,
+        userAgent: req.headers["user-agent"] || null,
+        forwardedFor: req.headers["x-forwarded-for"] || null
+      };
+
+      console.log(JSON.stringify({ type: "danceposturecheck.loop_event", record }));
+      json(res, { ok: true });
     });
     return;
   }

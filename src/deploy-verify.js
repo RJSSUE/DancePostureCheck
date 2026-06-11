@@ -72,7 +72,7 @@ function writeDeploymentReport(failures, pages) {
   const reportPath = path.join(root, "docs", "deployment-verification.md");
   const status = failures.length ? "FAIL" : "PASS";
   const summary = failures.length
-    ? "the live Netlify deployment is reachable, but it does not match the current commercial-loop build in this workspace."
+    ? "the live deployment is reachable, but it does not match the current commercial-loop build in this workspace."
     : "the live deployment matches the current commercial-loop verification checks.";
   const body = `# Deployment Verification
 
@@ -99,14 +99,14 @@ ${failures.map((failure) => `- ${failure}`).join("\n")}
 - Confirmed /api/events accepts a verification event.
 `}
 Conclusion: ${failures.length
-    ? "production deployment evidence exists, but it is negative. The current workspace needs to be deployed to Netlify and verified again before the commercial loop can claim production readiness."
+    ? "production deployment evidence exists, but it is negative. The current workspace needs to be redeployed to the active production host and verified again before the commercial loop can claim production readiness."
     : "production deployment evidence is positive. Continue to approved affiliate links and real conversion evidence before claiming commercial-loop completion."}
 
 Next action:
 
 ${failures.length
-    ? "1. Deploy the current workspace build to Netlify.\n2. Confirm Netlify Functions are enabled and `/api/events` is available.\n3. Run `npm run deploy:verify -- https://dance-posture-check.netlify.app --write-report`.\n4. Keep `Status: PASS` only after the command passes."
-    : "1. Keep this report with the deployed release notes.\n2. Re-run after any build, Netlify Function, form, or routing change.\n3. Do not treat deployment verification as revenue proof without real partner conversion evidence."}
+    ? `1. Deploy the current workspace build to the active production host.\n2. Confirm the production event endpoint is available at \`/api/events\`.\n3. Run \`npm run deploy:verify -- ${baseUrl} --write-report\`.\n4. Keep \`Status: PASS\` only after the command passes.`
+    : "1. Keep this report with the deployed release notes.\n2. Re-run after any build, function, form, or routing change.\n3. Do not treat deployment verification as revenue proof without real partner conversion evidence."}
 `;
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
   fs.writeFileSync(reportPath, body);
