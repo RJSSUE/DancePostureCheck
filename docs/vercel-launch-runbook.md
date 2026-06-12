@@ -37,7 +37,9 @@ Cloudflare status checked on 2026-06-12:
 - Cloudflare API account access works.
 - Wrangler latest requires Node 22+; bundled Node 24 can run Wrangler.
 - Wrangler itself is not authenticated locally and asks for `wrangler login`.
-- No `dance-posture-check` Cloudflare Pages project exists yet.
+- `dance-posture-check` Cloudflare Pages project exists.
+- Cloudflare Pages URL reserved: `https://dance-posture-check.pages.dev`
+- Direct CLI deploy is blocked in non-interactive mode unless `CLOUDFLARE_API_TOKEN` is set securely outside chat.
 
 If Vercel auth remains blocked, use Cloudflare Pages as the free fallback after a browser or Wrangler login is restored:
 
