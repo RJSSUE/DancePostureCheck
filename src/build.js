@@ -399,7 +399,7 @@ function renderHome() {
       <p>Every guide is built around search intent, a practical self-check, a free practice step, and a relevant course recommendation.</p>
     </div>
     <div class="metrics-grid">
-      <div><strong>10</strong><span>SEO articles</span></div>
+      <div><strong>${articles.length}</strong><span>SEO articles</span></div>
       <div><strong>6</strong><span>Course offers</span></div>
       <div><strong>5</strong><span>Loop stages</span></div>
     </div>

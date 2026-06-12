@@ -39,6 +39,14 @@ danceposturecheck.loop_event
 
 Export matching Vercel logs before creating `data/real-loop-events.jsonl`. Do not count local verification events as real user data.
 
+```sh
+npm_config_cache=/private/tmp/dpc-npm-cache npx -y vercel@latest logs https://dance-posture-check.vercel.app --since 24h --json > data/exports/vercel-logs.jsonl
+npm run events:vercel -- data/exports/vercel-logs.jsonl data/real-loop-events.jsonl
+npm run report -- data/real-loop-events.jsonl data/real-weekly-reconciliation.csv
+```
+
+The export script refuses to create `data/real-loop-events.jsonl` when logs only contain health checks or deployment verification events.
+
 ## Known Follow-Ups
 
 1. Connect Vercel to GitHub only after the owner adds a GitHub login connection in Vercel.

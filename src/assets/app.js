@@ -100,6 +100,32 @@
       rhythm: "/practice-plans/#rhythm",
       mobility: "/practice-plans/#mobility"
     };
+    var routeDetails = {
+      foundation: {
+        label: "Beginner foundation route",
+        today: ["Film 20 seconds of basic steps.", "Circle the first moment your weight feels unclear.", "Repeat only that transition for five slow rounds."],
+        week: "For seven days, practice one short phrase only after naming the weight change for each count.",
+        metric: "Track whether you can start the same phrase without rewatching the tutorial."
+      },
+      alignment: {
+        label: "Alignment reset route",
+        today: ["Stand side-on and stack ears, ribs, pelvis, and feet.", "Mark eight counts while keeping breath easy.", "Add arms only after the neck stays relaxed."],
+        week: "For seven days, use one posture cue before class and write whether it made movement calmer or stiffer.",
+        metric: "Track shoulder lift, rib flare, and whether the video looks taller without forcing."
+      },
+      rhythm: {
+        label: "Rhythm confidence route",
+        today: ["Clap the beat before moving.", "Mark only weight shifts for one chorus.", "Add arms on the third repeat, not the first."],
+        week: "For seven days, repeat the same eight-count phrase three times instead of browsing new routines.",
+        metric: "Track whether the final repeat stays on count without shrinking the posture."
+      },
+      mobility: {
+        label: "Mobility and tension route",
+        today: ["Warm ankles, hips, ribs, and shoulders with small circles.", "Test one reach without momentum.", "Use the smaller range that stays pain-free."],
+        week: "For seven days, pair one mobility primer with one posture check before any choreography.",
+        metric: "Track whether range improves without shoulder gripping or lower-back bracing."
+      }
+    };
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -116,9 +142,22 @@
         return item.id === offerId;
       });
       if (!offer) return;
+      var detail = routeDetails[winner] || routeDetails.foundation;
+      var todaySteps = detail.today.map(function (step) {
+        return "<li>" + step + "</li>";
+      }).join("");
       result.innerHTML =
-        '<p class="eyebrow">Recommended path</p>' +
-        "<h2>" + offer.name + "</h2>" +
+        '<p class="eyebrow">Personal practice route</p>' +
+        "<h2>" + detail.label + "</h2>" +
+        '<div class="result-block">' +
+        "<h3>Today</h3>" +
+        "<ol>" + todaySteps + "</ol>" +
+        "<h3>7-day loop</h3>" +
+        "<p>" + detail.week + "</p>" +
+        "<h3>Progress metric</h3>" +
+        "<p>" + detail.metric + "</p>" +
+        "</div>" +
+        "<h3>Course direction: " + offer.name + "</h3>" +
         "<p>" + offer.description + "</p>" +
         "<p><strong>Candidate platform:</strong> " + (offer.platform || "TBD") + "</p>" +
         "<p><strong>Why this match:</strong> " + (offer.trustNote || "This candidate matches your selected practice focus.") + "</p>" +

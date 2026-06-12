@@ -25,6 +25,7 @@
     "deploy:verify": "node src/deploy-verify.js",
     "experiment:next": "node src/experiment-next.js",
     "report": "node src/report.js",
+    "events:vercel": "node src/export-vercel-events.js",
     "dev": "node src/server.js"
   },
   "engines": {

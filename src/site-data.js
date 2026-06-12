@@ -128,7 +128,7 @@ const offers = [
   }
 ];
 
-const articles = [
+const seedArticles = [
   {
     slug: "adult-beginner-dance-posture-checklist",
     title: "Adult Beginner Dance Posture Checklist",
@@ -320,6 +320,153 @@ const articles = [
     ]
   }
 ];
+
+function slugify(value) {
+  return value
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+const postureProblemTemplates = [
+  {
+    problem: "posture checklist",
+    offerId: "beginner-foundations",
+    focus: "alignment basics",
+    symptom: "the body shape changes as soon as the steps begin",
+    cause: "the learner is trying to remember choreography before the standing position feels repeatable",
+    check: "mark the first eight counts slowly and pause after each weight change to see whether ribs, pelvis, and shoulders still stack.",
+    path: "repeat the same phrase at half speed, then add only one styling detail after the posture stays calm.",
+    related: ["/assessment/", "Take the posture route check"]
+  },
+  {
+    problem: "balance drills",
+    offerId: "latin-balance",
+    focus: "weight transfer",
+    symptom: "small hops, toe gripping, or late weight shifts appear during easy steps",
+    cause: "the upper body starts moving before the standing leg accepts weight",
+    check: "shift side to side for sixteen counts and notice whether the free foot can lift without a hop.",
+    path: "practice slow rocks, side steps, and two-count balances before returning to the full combination.",
+    related: ["/practice-plans/#balance", "Use the Balance Builder plan"]
+  },
+  {
+    problem: "shoulder tension fix",
+    offerId: "mobility-posture",
+    focus: "relaxed upper body",
+    symptom: "the neck shortens or the shoulders rise whenever arms are added",
+    cause: "the arms are being held by the neck instead of supported by breath, back, and timing",
+    check: "film ten seconds with arms only, then ten seconds with feet and arms together.",
+    path: "exhale before the arm pathway, keep collarbones wide, and use smaller arms until the shoulders stay quiet.",
+    related: ["/practice-plans/#mobility", "Use the Mobility Primer"]
+  },
+  {
+    problem: "rhythm practice",
+    offerId: "rhythm-confidence",
+    focus: "timing with music",
+    symptom: "the steps work in silence but fall apart when the song starts",
+    cause: "too many details are competing for attention before the beat is predictable",
+    check: "clap the beat through one chorus, then mark only the weight changes while counting out loud.",
+    path: "use one eight-count phrase for three rounds: feet only, feet with posture, then feet with arms.",
+    related: ["/practice-plans/#rhythm", "Use the Rhythm Confidence plan"]
+  }
+];
+
+const danceStyles = [
+  {
+    style: "ballet",
+    audience: "adult beginners",
+    offerId: "ballet-alignment",
+    context: "barre or counter practice",
+    caution: "avoid forcing turnout or copying advanced range"
+  },
+  {
+    style: "jazz dance",
+    audience: "adult beginners",
+    offerId: "jazz-coordination",
+    context: "short combinations and arm pathways",
+    caution: "train arm timing separately before full-out choreography"
+  },
+  {
+    style: "salsa",
+    audience: "adult beginners",
+    offerId: "latin-balance",
+    context: "basic steps, rocks, and partner-ready weight shifts",
+    caution: "keep steps small until the body fully arrives over the foot"
+  },
+  {
+    style: "hip hop",
+    audience: "adult beginners",
+    offerId: "rhythm-confidence",
+    context: "groove practice and relaxed musical timing",
+    caution: "reduce power before adding speed"
+  },
+  {
+    style: "contemporary dance",
+    audience: "adult beginners",
+    offerId: "mobility-posture",
+    context: "floor-to-standing transitions and reaching pathways",
+    caution: "use controlled range instead of forcing flexibility"
+  },
+  {
+    style: "tap dance",
+    audience: "adult beginners",
+    offerId: "rhythm-confidence",
+    context: "weight changes, sounds, and counted footwork",
+    caution: "separate sound clarity from speed"
+  },
+  {
+    style: "ballroom dance",
+    audience: "adult beginners",
+    offerId: "latin-balance",
+    context: "frame, posture, and travel direction",
+    caution: "build a calm frame before increasing stride length"
+  },
+  {
+    style: "online dance class",
+    audience: "adults learning at home",
+    offerId: "beginner-foundations",
+    context: "video lessons, mirror checks, and repeatable practice loops",
+    caution: "choose one lesson path instead of hopping between tutorials"
+  }
+];
+
+function styleOfferId(style, template) {
+  if (template.offerId === "beginner-foundations" && style.offerId !== "beginner-foundations") return style.offerId;
+  return template.offerId;
+}
+
+function generateLongTailArticles() {
+  const generated = [];
+  for (const style of danceStyles) {
+    for (const template of postureProblemTemplates) {
+      const title = `${style.style.replace(/\b\w/g, (char) => char.toUpperCase())} ${template.problem.replace(/\b\w/g, (char) => char.toUpperCase())} for ${style.audience.replace(/^adult/, "Adult")}`;
+      const slug = slugify(`${style.style}-${template.problem}-${style.audience}`);
+      const offerId = styleOfferId(style, template);
+      generated.push({
+        slug,
+        title,
+        description: `A practical ${style.style} ${template.problem} for ${style.audience} who need ${template.focus}, clearer self-checks, and a realistic online practice path.`,
+        keyword: `${style.style} ${template.problem} ${style.audience}`,
+        offerId,
+        relatedLinks: [
+          template.related,
+          ["/courses/", "Compare course candidates by practice problem"]
+        ],
+        sections: [
+          ["Problem", `In ${style.style}, ${style.audience} often notice that ${template.symptom}. This is usually a practice-design issue, not proof that the learner lacks rhythm or ability.`],
+          ["Common causes", `The common pattern is that ${template.cause}. For ${style.style}, this shows up most during ${style.context}.`],
+          ["Self-check", `Use this quick check before the next class: ${template.check} Keep the test small enough that you can repeat it without fatigue.`],
+          ["Improvement path", `The next practice step is simple: ${template.path} For this style, also remember to ${style.caution}.`],
+          ["Course match", `Choose a course path that teaches ${template.focus} slowly and gives repeatable drills before long routines. This page maps to the current ${offerId} candidate until real Search Console and conversion data say otherwise.`]
+        ]
+      });
+    }
+  }
+  return generated;
+}
+
+const articles = [...seedArticles, ...generateLongTailArticles()];
 
 const assessmentQuestions = [
   {

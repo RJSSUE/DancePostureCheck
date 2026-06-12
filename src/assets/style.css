@@ -485,6 +485,26 @@ th {
   top: 6rem;
 }
 
+.result-block {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.result-block h3,
+.result-block p,
+.result-block ol {
+  margin: 0;
+}
+
+.result-block ol {
+  padding-left: 1.25rem;
+}
+
 .legal-page,
 .redirect-page {
   max-width: 760px;

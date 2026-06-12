@@ -79,6 +79,7 @@ Run a no-cost distribution task, wait for production traffic, then export:
 # expected future real files, not currently present
 # npm_config_cache=/private/tmp/dpc-npm-cache npx -y vercel@latest logs https://dance-posture-check.vercel.app --since 24h --json > data/exports/vercel-logs.jsonl
 # filter real user lines into:
+npm run events:vercel -- data/exports/vercel-logs.jsonl data/real-loop-events.jsonl
 data/real-loop-events.jsonl
 data/real-weekly-reconciliation.csv
 npm run report -- data/real-loop-events.jsonl data/real-weekly-reconciliation.csv
